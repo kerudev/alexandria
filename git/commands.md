@@ -6,7 +6,7 @@ I just need a quick read about what a flag does but I find myself swimming in a
 vast sea of text.
 
 That's why I've decided to write my own little manual with the flags I commonly
-use and some that are useful even though I don't use as much.
+use and some that are useful even though I don't them as much.
 
 I've divided them into 2 categories:
 - Beginner: commands everyone should know/uses everyday.
@@ -29,6 +29,39 @@ If you are a beginner, this will be easier to read if you know the basics:
 <!-- index-end -->
 
 ## Beginner
+
+### config
+
+`git config` handles Git's configuration.
+
+- `--get <option>`: echoes the value of `option`, if set.
+
+- `--set <option>`: specifies a value for `option`.
+
+- `--unset <option>`: removes the value for `option`.
+
+- `--list`: echoes the values of every configuration `option` set.
+
+You can also specify the level of those commands:
+
+- `--system`: all users (`/etc/gitconfig`).
+- `--global`: your user (`$HOME/.gitconfig` or `$HOME/.config/git/config`).
+- `--worktree`: the current git repo (`$GIT_DIR/config.worktree`).
+
+Some of the most common options:
+
+- `user.name (string)`: the name you want to appear on you commits.
+
+- `user.email (string)`: the email associated to your commits.
+
+- `core.editor (string)`: used, for example, to edit a commit's message.
+
+- `push.autosetupremote (bool)`: automatically create remote branch for push.
+
+- `pull.autosetupremote (bool)`: automatically create remote branch for pull.
+
+- `alias.<name> (string)`: set a code alias for `name`. For more on aliases,
+  check out the [book](https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases).
 
 ### add
 
@@ -78,13 +111,11 @@ you will thank yourself for not committing 100 files in just one commit.
 Think of commits as if they were functions on code: each one should have one
 responsability for simplicity.
 
-Check out `Conventional Commits` and `The 50/72 Rule` on the [References](#references).
-
 - `-a/--all`: skip staging for all tracked files (modified and deleted files,
   not new or untracked).
 
-- `-m/--message`: adds a message to the commit. Use it multiple times in one
-  commit to separate the message in paragraphs.
+- `-m/--message <text>`: adds a message to the commit. Use it multiple times in
+  one commit to separate the message in paragraphs.
 
 - `--amend`: changes a commit and opens an editor. If you add files to staging,
   your commit will include them. If you want to change the commit message you
@@ -92,16 +123,87 @@ Check out `Conventional Commits` and `The 50/72 Rule` on the [References](#refer
 
 - `--no-edit`: use it with `--amend` to avoid changing the commit message.
 
-- `--date`: set the date and time of a commit (`%Y-%m-%d %H:%M:%S`). If you
-  just specify the date (`%Y-%m-%d %H:%M:%S`), your current time will be added.
+- `--date <date>`: set the date and time of a commit (`%Y-%m-%d %H:%M:%S`).
+  If you just specify the date (`%Y-%m-%d`), your current time will be added.
+  For example: `git commit --date 2026-11-25`
 
 - `--allow-empty`: makes an empty commit. Useful to trigger pipelines upstream
   on specific cases.
-<!-- 
+
+Further reading:
+
+- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#summary)
+- [The 50/72 Rule](https://deviq.com/practices/50-72-rule/)
+
+### remote
+
+`git remote` manages the connections to the remote repository.
+
+- `add <name> <URL>`: adds a named remote reference to a repository. This means
+  that's where you will fetch, pull and push. The most common name for the
+  remote reference is `origin`.
+
+  For example: `git remote add origin <URL>`
+
+- `rename <old> <new>`: changes the name of your remote reference.
+
+  For example: `git remote rename origin upstream`
+
+- `remove <name>`: deletes the link to the named reference. This means you will
+  no longer talk with the named URL, but your code, commits and branches will
+  still live unaffected remotely.
+
+  For example: `git remote remove origin`
+
+- `set-url <name> <URL>`: changes the URL of an existing remote reference.
+
+  For example: `git remote set-url origin <URL>`
+
+### push
+
+`git push <remote> <branch>` updates remote refs (branches).
+
+- `-u/--set-upstream`: set the upstream branch. Do this once and never write
+  `remote` and `branch` again. This is done automatically when you create a
+  branch if you've set `push.autosetupremote` to `true`.
+
+  For example: `git push -u origin master` means that you are pushing `master`
+  to `origin/master`.
+
+- `-f/--force`: rewrite the remote branch with your local changes.
+  Be careful! This may lead to losing data that was stored on the remote branch
+  but was not present locally.
+
+  Imagine you could freely push to `develop`. If your local `develop` was 100
+  commits behind `remote/develop`, you'd be losing those.
+
+- `--force-with-lease`: same as `-f/--force`, but will fail if your branch is
+  not updated with it's remote counterpart.
+
+  Imagine again that `remote/develop` that is 100 commits ahead of you. In this
+  case, `push` will safe-fail so no progress is lost. Use `-f/--force` if you
+  are really sure of what you are doing.
+
+- `-d/--delete`: removes a branch that exists upstream.
+
+  For example: `git push origin -d foo` would remove `origin/foo`, but not your
+  local `foo`.
+
+### pull
+
+`git pull` fetches remote changes and merges them locally.
+
 ### log
 
-`git log`
+`git log` shows commits in you current branch.
 
+- `--oneline`: 
+
+- `--since/--after`: 
+
+- `--until/--before`: 
+
+<!-- 
 ### config
 
 `git config`
@@ -109,10 +211,6 @@ Check out `Conventional Commits` and `The 50/72 Rule` on the [References](#refer
 ### stash
 
 `git stash`
-
-### branch
-
-`git branch`
 
 ### checkout
 
@@ -122,7 +220,23 @@ Check out `Conventional Commits` and `The 50/72 Rule` on the [References](#refer
 
 `git switch`
 
+### branch
+
+`git branch`
+
 ## Advanced
+
+### merge
+
+`git merge`
+
+### rebase
+
+`git rebase`
+
+### bisect
+
+`git bisect` 
 
 ### reflog
 
@@ -131,13 +245,8 @@ Check out `Conventional Commits` and `The 50/72 Rule` on the [References](#refer
 ### reset
 
 `git reset`
-
-### bisect
-
-`git bisect` -->
+-->
 
 ## References
 
 - Official version with everyday git commands: https://git-scm.com/docs/giteveryday
-- Conventional Commits: https://www.conventionalcommits.org/en/v1.0.0/#summary
-- The 50/72 Rule: https://deviq.com/practices/50-72-rule/
