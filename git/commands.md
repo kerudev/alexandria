@@ -28,6 +28,11 @@ If you are a beginner, this will be easier to read if you know the basics:
 - [References](#references)
 <!-- index-end -->
 
+<!-- TODO add info about config options for each command (e.g.: pull.rebase,
+pull.squash, or pull.ff on git pull) -->
+
+<!-- TODO add links to the official docs -->
+
 ## Beginner
 
 ### config
@@ -191,11 +196,29 @@ Further reading:
 
 ### pull
 
-`git pull` fetches remote changes and merges them locally.
+`git pull <remote> <branch>` fetches remote changes and merges them locally.
+
+Merge strategies:
+
+- `--ff-only`: fails if your local branch diverged from the remote branch,
+  meaning that the remote branch doesn't
+- `--rebase`: reapplies your local commits on top of the remote branch, keeping
+  a linear history. Same as running `git rebase`.
+- `--no-rebase`: merges the remote changes into your local branch. Can create a
+  merge commit. Same as running `git merge`.
+- `--squash`: combines incoming commits into one. Doesn't create merge commits.
+  Same as running `git merge --squash`.
+
+Flags:
+
+- `--autostash`: creates a stash with your local changes and unstashes it after
+  the pull is complete. Be aware that conflicts may appear after unstashing.
+
+- `-p/--prune`: removes remote-tracking refs that don't exist on the remote.
 
 ### log
 
-`git log` shows commits in you current branch.
+`git log <branch>` shows commits branch (you current if not provided).
 
 - `--oneline`: 
 
@@ -204,10 +227,6 @@ Further reading:
 - `--until/--before`: 
 
 <!-- 
-### config
-
-`git config`
-
 ### stash
 
 `git stash`
@@ -223,7 +242,9 @@ Further reading:
 ### branch
 
 `git branch`
+-->
 
+<!--
 ## Advanced
 
 ### merge
@@ -245,6 +266,10 @@ Further reading:
 ### reset
 
 `git reset`
+
+### cherry-pick
+
+`git cherry-pick`
 -->
 
 ## References
