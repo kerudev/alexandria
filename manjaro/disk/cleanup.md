@@ -1,5 +1,15 @@
 # manjaro/disk/cleanup
 
+<!-- index-start -->
+## Index
+
+- [The problem](#the-problem)
+- [The solution](#the-solution)
+- [References](#references)
+<!-- index-end -->
+
+## The problem
+
 When working with Rust, I face the same issue from time to time: my disk runs
 out of storage. I still haven't figured out the exact reason why this happens,
 but it always occurs when running tarpaulin and a MongoDB Docker container
@@ -7,6 +17,8 @@ but it always occurs when running tarpaulin and a MongoDB Docker container
 
 Maybe this is just a coincidence, but I've had that happen to me when those 3
 are involved with each other.
+
+## The solution
 
 I usually open the "Disks" and "Disk Usage Analytics" programs to know what is
 going on, and most of the time it's just a lot of pacman caches.

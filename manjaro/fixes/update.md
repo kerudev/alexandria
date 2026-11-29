@@ -6,6 +6,14 @@ doesn't mean that updates are 100% free of errors. Sometimes, more than 600 or
 
 At the time of writing this, I've experienced two major issues with updates:
 
+<!-- index-start -->
+## Index
+
+- [2025-09-26](#2025-09-26)
+- [2026-05-02](#2026-05-02)
+- [References](#references)
+<!-- index-end -->
+
 ## 2025-09-26
 
 The Linux kernel got nuked :D

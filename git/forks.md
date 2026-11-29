@@ -6,6 +6,19 @@ where you most likely have write permissions (create branches, etc.).
 But what if you want to contribute to an open source project where your
 permissions are limited? That's where forks come in handy.
 
+<!-- index-start -->
+## Index
+
+- [How to](#how-to)
+- [Commands](#commands)
+  - [remote](#remote)
+  - [push](#push)
+  - [pull](#pull)
+- [PR & Merging](#pr--merging)
+<!-- index-end -->
+
+## How to
+
 To create a fork on GitHub, go to the repo you want to fork and click on the
 `Fork` button. This will create a copy of the repository on your account.
 

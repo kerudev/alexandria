@@ -17,6 +17,14 @@ It's finally the time to resize the Manjaro partition, so I figured I'd make
 myself a guide to check out when I finally get rid of the "forbidden partition"
 (the day will come eventually).
 
+<!-- index-start -->
+## Index
+
+- [2026-06-20](#2026-06-20)
+- [2026-06-20](#2026-06-20)
+- [References](#references)
+<!-- index-end -->
+
 ## 2026-06-20
 
 The last part was written before the resize, which was quite the experience.

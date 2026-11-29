@@ -21,10 +21,16 @@ If you are a beginner, this will be easier to read if you know the basics:
 ## Index
 
 - [Beginner](#beginner)
+  - [clone](#clone)
+  - [config](#config)
   - [add](#add)
   - [status](#status)
   - [restore](#restore)
   - [commit](#commit)
+  - [remote](#remote)
+  - [push](#push)
+  - [pull](#pull)
+  - [log](#log)
 - [References](#references)
 <!-- index-end -->
 
