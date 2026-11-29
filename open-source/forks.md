@@ -23,7 +23,7 @@ git clone https://github.com/your_user/repo_name.git
 
 Which will also link that URL as the project's `origin` branch, but we also
 need to setup an `upstream` branch in order to pull and push our changes to the
-original repo: 
+original repo:
 
 ```sh
 git remote add upstream https://github.com/original_user/repo_name.git

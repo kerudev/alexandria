@@ -10,7 +10,7 @@ of my disk for it (170GB).
 
 My Windows partition (or the "forbidden partition", as I like to call it) used
 to have a whopping 290GB, but one day I felt... inspired and got the guts to
-free 130GB of space (disabled pagination for hibernation or whatever dumb 
+free 130GB of space (disabled pagination for hibernation or whatever dumb
 Winbloat feature), but didn't assign that to Manjaro.
 
 It's finally the time to resize the Manjaro partition, so I figured I'd make
@@ -34,7 +34,7 @@ stuck on "calibrating"). I clicked cancel, but the operation got applied
 correctly... weird, right? (more on this later).
 
 The 200GB of unassigned space was between `dev/sdb4` (Windows) and `dev/sdb6`
-(Manjaro). I clicked on `Resize/Move the selected partition`. 
+(Manjaro). I clicked on `Resize/Move the selected partition`.
 
 After 20 minutes or so, I clicked on `Details` as there was no progress. It
 seemed like the GUI was frozen, as I had to press Enter or Space to open a

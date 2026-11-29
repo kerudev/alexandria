@@ -35,13 +35,13 @@ might need a few tweaks to work on other engines.
 Copying tables is useful to run tests without affecting the original data.
 
 Imagine your client is connected to a table and you accidentally delete half of
-it. Now imagine that table had two years worth of data and you need to quickly 
+it. Now imagine that table had two years worth of data and you need to quickly
 reprocess it before your client notices (some of us don't need to imagine...).
 
 There are two ways of achieving this:
 
 ```sql
-CREATE TABLE `...` 
+CREATE TABLE `...`
 COPY `...`;
 ```
 
@@ -113,7 +113,7 @@ This query returns the dates that are not present inside a range.
 ```sql
 WITH params AS (
   SELECT
-    DATE '2024-01-01' AS start_date, 
+    DATE '2024-01-01' AS start_date,
     DATE '2026-06-01' AS end_date
 ),
 all_dates AS (
@@ -136,7 +136,7 @@ ORDER BY ad.purchase_date;
 ```
 
 Docs:
-- https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#with_clause 
+- https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#with_clause
 - https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unnest_operator
 - https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/array_functions#generate_array
 
