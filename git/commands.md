@@ -35,6 +35,17 @@ pull.squash, or pull.ff on git pull) -->
 
 ## Beginner
 
+### clone
+
+`git clone <URL> <path>` copies the contents of a repository into a directory.
+
+If `path` is not specified, it creates a directory with the same name as the
+remote repository inside your working directory.
+
+The `URL` supports the `ssh`, `git`, `http` and `https` protocols.
+
+- `--depth <n>`: copies the last `n` commits.
+
 ### config
 
 `git config` handles Git's configuration.
@@ -80,7 +91,7 @@ that Git knows). Mainly used when `.gitattributes` is changed. Useful when a
 team works with Windows and Linux, as it helps to normalize line endings.
 
 <!-- TODO try the following:
-- `-p/--patch`: 
+- `-p/--patch`:
 - `-n/--dry-run`:
 -->
 
@@ -130,6 +141,7 @@ responsability for simplicity.
 
 - `--date <date>`: set the date and time of a commit (`%Y-%m-%d %H:%M:%S`).
   If you just specify the date (`%Y-%m-%d`), your current time will be added.
+
   For example: `git commit --date 2026-11-25`
 
 - `--allow-empty`: makes an empty commit. Useful to trigger pipelines upstream
@@ -200,14 +212,22 @@ Further reading:
 
 Merge strategies:
 
-- `--ff-only`: fails if your local branch diverged from the remote branch,
-  meaning that the remote branch doesn't
+- `--ff-only`: fails if your local branch diverged from the remote branch (both
+  branches share their root, but have commits that the other doesn't have).
+
 - `--rebase`: reapplies your local commits on top of the remote branch, keeping
-  a linear history. Same as running `git rebase`.
+  a linear history.
+
+  Same as `git rebase`.
+
 - `--no-rebase`: merges the remote changes into your local branch. Can create a
-  merge commit. Same as running `git merge`.
+  merge commit.
+
+  Same as `git merge`.
+
 - `--squash`: combines incoming commits into one. Doesn't create merge commits.
-  Same as running `git merge --squash`.
+
+  Same as `git merge --squash`.
 
 Flags:
 
@@ -220,13 +240,28 @@ Flags:
 
 `git log <branch>` shows commits branch (you current if not provided).
 
-- `--oneline`: 
+- `--pretty <format>`: allows `oneline`, `short`, `medium`, `full`, `fuller`,
+  `reference`, `email`, `mdboxrd` and `raw`.
 
-- `--since/--after`: 
+  See https://git-scm.com/docs/git-log#_pretty_formats for the differences.
 
-- `--until/--before`: 
+  It also allows you to pass your own format with `format:<string>`.
 
-<!-- 
+  See https://git-scm.com/docs/git-log#Documentation/git-log.txt-formatformat-string
+  for more on format strings.
+
+- `--oneline`: displays each commit in one line, with a shortened commit hash
+  and the commit message (without body or footer).
+
+  Same as `--pretty=oneline --abbrev-commit`.
+
+- `--since/--after <date>`: show commits more recent than `date`.
+
+  For example, `git log --since "2 weeks ago"`
+
+- `--until/--before <date>`: show commits older than `date`.
+
+<!--
 ### stash
 
 `git stash`
@@ -247,6 +282,10 @@ Flags:
 <!--
 ## Advanced
 
+### submodule
+
+`git submodule`
+
 ### merge
 
 `git merge`
@@ -257,7 +296,7 @@ Flags:
 
 ### bisect
 
-`git bisect` 
+`git bisect`
 
 ### reflog
 
