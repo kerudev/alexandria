@@ -46,6 +46,8 @@ system and install required dependencies.
 
 ### Query (-Q)
 
+- `-d/--deps`: filters packages installed as dependencies.
+
 - `-i/--info`: display info of an installed package.
 
 ```sh
@@ -81,12 +83,65 @@ Install Script  : Yes
 Validated By    : Signature
 ```
 
-- `-d/--deps`: filters packages installed as dependencies.
-
 - `-t/--unrequired`: prints packages neither required nor optionally required
-  by installed packages. Specify twice to include packages which are
-  optionally, but not directly, required by another package.
+  by installed packages (orphans).
+  
+  Use `-tt` to include packages which are optionally required package.
+
+- `-q/--quiet`: only shows package names.
+
+### Sync (-S)
+
+- `-c/--clean`: removes packages that are no longer installed from cache and
+  unused sync databases.
+
+  Use `-cc` to remove all files from the cache.
+
+- `-y/--refresh`: downloads a copy of the master package databases (`repo.db`)
+  from the server(s) defined in `pacman.conf(5)`.
+
+  Use `-yy` to force a refresh of all package databases.
+
+- `-u/--sysupgrade`: upgrades out-of-date packages. A list of packages to
+  upgrade is presented.
+
+  Use `-uu` to enable downgrades (useful when switching from a testing
+  repository to a stable one).
 
 ### Upgrade (-S, -U)
 
 - `--needed <name>`: doesn't reinstall up-to-date targets.
+
+### Remove (-R)
+
+- `-n/--nosave`: ignore file backups (when a file is removed, the database is
+  checked to see if it should be renamed with a `.pacsave` extension).
+
+- `-s/--recursive`: remove each target and their dependencies, provided that:
+  - (A) They are not required by other packages.
+  - (B) They were not explicitly installed by the user.
+  
+  This operation is recursive and analogous to a backwards --sync operation,
+  and it helps keep a clean system without orphans. 
+  
+  
+  If you want to omit
+  condition (B), pass this option twice.
+
+## Commands
+
+- `-Qdtq`: queries orphan, unneeded packages.
+
+- `-Ss [regex]`: search packages that match pattern on the repositories.
+
+- `-Syu`: update packages.
+
+- `-Syu [name]`: install a package, and update package list.
+
+- `-Rns [name]`: uninstalls unneeded packages and their dependencies.
+
+## References
+
+- Official docs: https://wiki.archlinux.org/title/Pacman
+- CheatSheet (Gist): https://gist.github.com/HFTrader/4fb15d461d86634fd1cba5d251ca7925
+- CheatSheet (DevHints): https://devhints.io/pacman
