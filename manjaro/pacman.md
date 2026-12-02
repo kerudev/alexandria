@@ -6,6 +6,25 @@ of the time. There are two kinds of flags in `pacman`: operations and options.
 The first ones are defined by a cap (`-S`, `-Q`, ...), while the second ones
 can be lowercase or full words (`-r`, `--needed`, ...).
 
+<!-- index-start -->
+## Index
+
+- [Operations](#operations)
+- [query](#query)
+- [files](#files)
+  - [sync](#sync)
+- [update](#update)
+- [remove](#remove)
+- [Options](#options)
+  - [Global](#global)
+  - [Query (-Q)](#query--q)
+  - [Sync (-S)](#sync--s)
+  - [Upgrade (-S, -U)](#upgrade--s--u)
+  - [Remove (-R)](#remove--r)
+- [Commands](#commands)
+- [References](#references)
+<!-- index-end -->
+
 ## Operations
 
 ## query
@@ -46,9 +65,11 @@ system and install required dependencies.
 
 ### Query (-Q)
 
-- `-d/--deps`: filters packages installed as dependencies.
+- `-d/--deps`: displays packages installed as dependencies.
 
-- `-i/--info`: display info of an installed package.
+- `-e/--explicit`: displays implicitly installed packages.
+
+- `-i/--info`: displays info of an installed package.
 
 ```sh
 $ pacman -Qi bash
@@ -83,12 +104,19 @@ Install Script  : Yes
 Validated By    : Signature
 ```
 
-- `-t/--unrequired`: prints packages neither required nor optionally required
-  by installed packages (orphans).
-  
-  Use `-tt` to include packages which are optionally required package.
+- `-o/--owns <file>`: displays the package that owns a file.
+
+```sh
+$ pacman -Qo bash
+/usr/bin/bash is owned by bash 5.3.20-1
+```
 
 - `-q/--quiet`: only shows package names.
+
+- `-t/--unrequired`: prints packages neither required nor optionally required
+  by installed packages (orphans).
+
+  Use `-tt` to include packages which are optionally required package.
 
 ### Sync (-S)
 
@@ -97,10 +125,7 @@ Validated By    : Signature
 
   Use `-cc` to remove all files from the cache.
 
-- `-y/--refresh`: downloads a copy of the master package databases (`repo.db`)
-  from the server(s) defined in `pacman.conf(5)`.
-
-  Use `-yy` to force a refresh of all package databases.
+- `-s/--search [regex]`: searches a match on package names or descriptions.
 
 - `-u/--sysupgrade`: upgrades out-of-date packages. A list of packages to
   upgrade is presented.
@@ -108,11 +133,18 @@ Validated By    : Signature
   Use `-uu` to enable downgrades (useful when switching from a testing
   repository to a stable one).
 
+- `-y/--refresh`: downloads a copy of the master package databases (`repo.db`)
+  from the server(s) defined in `pacman.conf(5)`.
+
+  Use `-yy` to force a refresh of all package databases.
+
 ### Upgrade (-S, -U)
 
 - `--needed <name>`: doesn't reinstall up-to-date targets.
 
 ### Remove (-R)
+
+- `-c/--cascade`: remove all target packages and packages that depend on them.
 
 - `-n/--nosave`: ignore file backups (when a file is removed, the database is
   checked to see if it should be renamed with a `.pacsave` extension).
@@ -120,25 +152,22 @@ Validated By    : Signature
 - `-s/--recursive`: remove each target and their dependencies, provided that:
   - (A) They are not required by other packages.
   - (B) They were not explicitly installed by the user.
-  
-  This operation is recursive and analogous to a backwards --sync operation,
-  and it helps keep a clean system without orphans. 
-  
-  
-  If you want to omit
-  condition (B), pass this option twice.
+
+  Use `-ss` to omit condition (B).
 
 ## Commands
 
 - `-Qdtq`: queries orphan, unneeded packages.
-
-- `-Ss [regex]`: search packages that match pattern on the repositories.
 
 - `-Syu`: update packages.
 
 - `-Syu [name]`: install a package, and update package list.
 
 - `-Rns [name]`: uninstalls unneeded packages and their dependencies.
+
+- `-Rsc [name]`: uninstalls packages and avoids leaving orphans.
+
+- `pacman -Rns $(pacman -Qdtq)`: uninstalls orphan packages.
 
 ## References
 
