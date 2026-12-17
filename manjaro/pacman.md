@@ -10,11 +10,11 @@ can be lowercase or full words (`-r`, `--needed`, ...).
 ## Index
 
 - [Operations](#operations)
-- [query](#query)
-- [files](#files)
+  - [query](#query)
+  - [files](#files)
   - [sync](#sync)
-- [update](#update)
-- [remove](#remove)
+  - [update](#update)
+  - [remove](#remove)
 - [Options](#options)
   - [Global](#global)
   - [Query (-Q)](#query--q)
@@ -27,13 +27,13 @@ can be lowercase or full words (`-r`, `--needed`, ...).
 
 ## Operations
 
-## query
+### query
 
 `pacman -Q/--query [options] [package(s)]` queries the package database. Prints
 the installed packages, their files, metadata (dependencies, conflicts, install
 date, size, ...). If no package is provided, all are listed.
 
-## files
+### files
 
 `pacman -F/--files [options] [file(s)]` queries the files database. Prints the
 packages owning certain files, or files owning certain packages.
@@ -48,12 +48,12 @@ the package, which must follow one of these schemas:
 - Alphanumeric: 1.0a < 1.0beta < 1.0p < 1.0pre < 1.0rc < 1.0 < 1.0.a < 1.0.1
 - Numeric: 1 < 1.0 < 1.1 < 1.1.1 < 1.2 < 2.0 < 3.0.0
 
-## update
+### update
 
 `pacman -U/--upgrade [options] <URL/path>` upgrades or adds packages to the
 system and install required dependencies.
 
-## remove
+### remove
 
 `pacman -R/--remove [options] <package(s)>` removes packages from the system
 
