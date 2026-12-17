@@ -31,6 +31,7 @@ If you are a beginner, this will be easier to read if you know the basics:
   - [push](#push)
   - [pull](#pull)
   - [log](#log)
+  - [stash](#stash)
 - [References](#references)
 <!-- index-end -->
 
@@ -277,11 +278,40 @@ Flags:
 
 - `--until/--before <date>`: show commits older than `date`.
 
-<!--
+  For example, `git log --until "2026-09-24"`
+
 ### stash
 
-`git stash`
+`git stash` saves local changes away and cleans your working directory.
 
+It works with subcommands:
+
+- `push`: default command. Saves your local changes to a new stash entry.
+
+  - `-m/--message`: adds a message to the stash entry. If none is provided, the
+    last commit message is used.
+
+  - `-k/--keep-index`: stashes changes not added to the index (in other words,
+    stash the changes you want to keep).
+
+  - `-S/--staged`: stashes changes that are on the staging area.
+
+  - `-u/--include-untracked`: stashes untracked changes (e.g.: new files that
+    are not on the index).
+
+- `list`: shows the current stash entries with a `stash@{n}` id.
+
+- `apply [stash@{n}/n]`: applies a stash (0 by default) to the working
+  directory.
+
+- `drop [stash@{n}/n]`: remove a single stash entry (0 by default).
+
+- `pop [stash@{n}/n]`: same as `apply + drop`. If conflicts appeared, the stash
+  is not dropped.
+
+- `clear`: removes all stash entries.
+
+<!--
 ### checkout
 
 `git checkout`
