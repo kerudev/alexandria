@@ -92,20 +92,20 @@ Some of the most common options:
 This command rarely use flags, as you just pass it the path of the file(s) to
 add to staging.
 
-- `--renormalize`: applies normalization rules to all tracked files (those
-that Git knows). Mainly used when `.gitattributes` is changed. Useful when a
-team works with Windows and Linux, as it helps to normalize line endings.
+- `-f/--force`: add ignored files, such as those listed on `.gitignore`.
 
-<!-- TODO try the following:
-- `-p/--patch`:
-- `-n/--dry-run`:
--->
+- `-n/--dry-run`: prints the paths that would be added to the index.
+
+- `-p/--patch`: interactively choose hunks and add them to the index. Useful
+  when you don't want to commit the whole file, but specific changes on it.
+
+- `--renormalize`: applies normalization rules to all tracked files. Useful
+  when `.gitattributes` is changed (e.g.: a team works with Windows and Linux,
+  as it helps to normalize line endings).
 
 ### status
 
 `git status` shows the paths with changes, both in staging and unstaged.
-
-I've never had to use a flag with this command.
 
 - `-s/--short`: outputs a shorter version of the changes.
 
@@ -117,8 +117,8 @@ You will normally use this command to discard changes in a file.
 
 - `-S/--staged`: unstages changes in path, but doesn't discard changes.
 
-- `-W/--worktree`: unstages and discards changes. Same as running
-  `git restore -S <path>; git restore <path>`.
+- `-W/--worktree`: unstages and discards changes. Same as running `git restore
+  -S <path>; git restore <path>`.
 
 ### commit
 
@@ -145,8 +145,10 @@ responsability for simplicity.
 
 - `--no-edit`: use it with `--amend` to avoid changing the commit message.
 
-- `--date <date>`: set the date and time of a commit (`%Y-%m-%d %H:%M:%S`).
-  If you just specify the date (`%Y-%m-%d`), your current time will be added.
+- `--no-verify`: skips `pre-commit` and `commit-msg` hooks.
+
+- `--date <date>`: set the date and time of a commit (`%Y-%m-%d %H:%M:%S`). If
+  you just specify the date (`%Y-%m-%d`), your current time will be added.
 
   For example: `git commit --date 2026-11-25`
 
@@ -155,7 +157,8 @@ responsability for simplicity.
 
 Further reading:
 
-- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#summary)
+- [Conventional
+  Commits](https://www.conventionalcommits.org/en/v1.0.0/#summary)
 - [The 50/72 Rule](https://deviq.com/practices/50-72-rule/)
 
 ### remote
@@ -193,9 +196,9 @@ Further reading:
   For example: `git push -u origin master` means that you are pushing `master`
   to `origin/master`.
 
-- `-f/--force`: rewrite the remote branch with your local changes.
-  Be careful! This may lead to losing data that was stored on the remote branch
-  but was not present locally.
+- `-f/--force`: rewrite the remote branch with your local changes. Be careful!
+  This may lead to losing data that was stored on the remote branch but was not
+  present locally.
 
   Imagine you could freely push to `develop`. If your local `develop` was 100
   commits behind `remote/develop`, you'd be losing those.
@@ -246,6 +249,12 @@ Flags:
 
 `git log <branch>` shows commits branch (you current if not provided).
 
+- `--author/--committer <pattern>`: shows the commits made by an author that
+  matches the pattern provided on the `Author` header.
+
+  You can use `git log --author=<your-email> --oneline | wc -l` to get the
+  total commits you made on a repository :)
+
 - `--pretty <format>`: allows `oneline`, `short`, `medium`, `full`, `fuller`,
   `reference`, `email`, `mdboxrd` and `raw`.
 
@@ -253,7 +262,8 @@ Flags:
 
   It also allows you to pass your own format with `format:<string>`.
 
-  See https://git-scm.com/docs/git-log#Documentation/git-log.txt-formatformat-string
+  See
+  https://git-scm.com/docs/git-log#Documentation/git-log.txt-formatformat-string
   for more on format strings.
 
 - `--oneline`: displays each commit in one line, with a shortened commit hash
@@ -319,4 +329,5 @@ Flags:
 
 ## References
 
-- Official version with everyday git commands: https://git-scm.com/docs/giteveryday
+- Official version with everyday git commands:
+  https://git-scm.com/docs/giteveryday
